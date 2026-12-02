@@ -1,0 +1,11 @@
+{
+  "name": "MeinFinanz",
+  "short_name": "MeinFinanz",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f7f4",
+  "theme_color": "#103d31",
+  "lang": "de"
+}
