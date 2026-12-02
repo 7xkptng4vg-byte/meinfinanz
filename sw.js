@@ -1,6 +1,6 @@
 const INDEX = new URL('./index.html', self.registration.scope).href;
 const PREFIX = 'meinfinanz-shell:' + self.registration.scope + ':';
-const CACHE = PREFIX + '1.2';
+const CACHE = PREFIX + '1.3';
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(async c => {
     const response = await fetch(INDEX, {cache:'reload'});
@@ -16,7 +16,7 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || e.request.mode !== 'navigate' || ![self.registration.scope, INDEX].includes(url.origin + url.pathname)) return;
   e.respondWith((async () => {
     try {
-      const response = await fetch(e.request, {cache:'no-cache'});
+      const response = await fetch(e.request, {cache:'reload'});
       if (response.ok) {
         try { const c = await caches.open(CACHE); await c.put(INDEX, response.clone()); } catch (_) {}
         return response;
